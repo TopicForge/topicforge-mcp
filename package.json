@@ -1,0 +1,49 @@
+{
+  "name": "@topicforge/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for TopicForge — programmatic SEO batch jobs and growth tools",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://topicforge.net/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TopicForge/topicforge-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TopicForge/topicforge-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "seo",
+    "programmatic-seo",
+    "content",
+    "articles",
+    "topicforge"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "topicforge-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "axios": "^1.7.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.9.3"
+  }
+}
