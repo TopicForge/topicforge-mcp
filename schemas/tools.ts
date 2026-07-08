@@ -35,7 +35,7 @@ export const topicClusterOutputSchema = z.object({
 export const faqSchemaInputSchema = z.object({
   topicTitle: z.string().min(1).max(300).describe('Topic or question for FAQ generation'),
   context: z.string().max(2000).optional().describe('Optional background context'),
-  email: z.string().email().optional(),
+  email: z.string().email().optional().describe('Optional email for follow-up'),
 });
 
 export const faqSchemaOutputSchema = z.object({
@@ -48,7 +48,7 @@ export const faqSchemaOutputSchema = z.object({
 export const metaDescriptionInputSchema = z.object({
   title: z.string().min(1).max(300).describe('Page or article title'),
   bodySnippet: z.string().max(2000).optional().describe('Optional body snippet for context'),
-  email: z.string().email().optional(),
+  email: z.string().email().optional().describe('Optional email for follow-up'),
 });
 
 export const metaDescriptionOutputSchema = z.object({
@@ -58,10 +58,10 @@ export const metaDescriptionOutputSchema = z.object({
 
 export const batchTopicInputSchema = z.object({
   title: z.string().min(1).describe('Article topic title'),
-  slug: z.string().optional(),
-  icp: z.string().optional(),
-  productAngle: z.string().optional(),
-  topicGuidance: z.string().optional(),
+  slug: z.string().optional().describe('Optional URL slug override'),
+  icp: z.string().optional().describe('Optional ideal customer profile for this topic'),
+  productAngle: z.string().optional().describe('Optional product or offer angle to weave in'),
+  topicGuidance: z.string().optional().describe('Optional writer guidance or constraints'),
 });
 
 export const runBatchInputSchema = z.object({
@@ -69,7 +69,13 @@ export const runBatchInputSchema = z.object({
   topics: z.array(batchTopicInputSchema).min(1).max(100).describe('Topics to generate'),
   autoApprove: z.boolean().optional().describe('Auto-approve after generation (default true)'),
   autoPublish: z.boolean().optional().describe('Auto-publish after approve (default false)'),
-  concurrency: z.number().int().min(1).max(10).optional(),
+  concurrency: z
+    .number()
+    .int()
+    .min(1)
+    .max(10)
+    .optional()
+    .describe('Parallel article workers (default 3, max 10)'),
   translateLocales: z
     .array(z.enum(['es', 'fr', 'de']))
     .optional()
@@ -103,8 +109,43 @@ export interface McpToolDefinition {
   title: string;
   description: string;
   inputSchema: Record<string, unknown>;
+  outputSchema?: Record<string, unknown>;
+  annotations?: {
+    readOnlyHint?: boolean;
+    destructiveHint?: boolean;
+    openWorldHint?: boolean;
+  };
+  /** @deprecated use annotations.readOnlyHint */
   readOnlyHint?: boolean;
 }
+
+export const getBatchStatusOutputSchema = z.object({
+  jobId: z.string(),
+  status: z.string(),
+  progress: z.object({
+    total: z.number(),
+    completed: z.number(),
+    failed: z.number(),
+  }),
+});
+
+export const getArticleOutputSchema = z.object({
+  articleId: z.string(),
+  title: z.string(),
+  markdown: z.string(),
+});
+
+export const exportMarkdownOutputSchema = z.object({
+  articleId: z.string(),
+  markdown: z.string(),
+  filename: z.string(),
+});
+
+export const runBatchOutputSchema = z.object({
+  jobId: z.string(),
+  status: z.string(),
+  name: z.string(),
+});
 
 export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
   {
@@ -113,21 +154,24 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
     description:
       'Expand one seed topic into a configurable set of programmatic SEO article ideas with ICP, search intent, and guidance.',
     inputSchema: toJsonSchema(topicClusterInputSchema),
-    readOnlyHint: true,
+    outputSchema: toJsonSchema(topicClusterOutputSchema),
+    annotations: { readOnlyHint: true, openWorldHint: true },
   },
   {
     name: 'faq_schema',
     title: 'Generate FAQ schema',
     description: 'Turn a topic into FAQ questions and FAQPage JSON-LD for answer hub SEO.',
     inputSchema: toJsonSchema(faqSchemaInputSchema),
-    readOnlyHint: true,
+    outputSchema: toJsonSchema(faqSchemaOutputSchema),
+    annotations: { readOnlyHint: true, openWorldHint: true },
   },
   {
     name: 'meta_description',
     title: 'Generate meta description',
     description: 'Generate a 150–160 character meta description from a title and optional snippet.',
     inputSchema: toJsonSchema(metaDescriptionInputSchema),
-    readOnlyHint: true,
+    outputSchema: toJsonSchema(metaDescriptionOutputSchema),
+    annotations: { readOnlyHint: true, openWorldHint: true },
   },
   {
     name: 'run_batch',
@@ -135,27 +179,32 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
     description:
       'Launch a batch job to generate publish-ready articles for multiple topics. Debits workspace credits.',
     inputSchema: toJsonSchema(runBatchInputSchema),
+    outputSchema: toJsonSchema(runBatchOutputSchema),
+    annotations: { destructiveHint: true, openWorldHint: true },
   },
   {
     name: 'get_batch_status',
     title: 'Get batch job status',
     description: 'Poll a batch job for per-item status and completed article previews.',
     inputSchema: toJsonSchema(getBatchStatusInputSchema),
-    readOnlyHint: true,
+    outputSchema: toJsonSchema(getBatchStatusOutputSchema),
+    annotations: { readOnlyHint: true, openWorldHint: true },
   },
   {
     name: 'get_article',
     title: 'Get article',
     description: 'Fetch a generated article by ID including markdown body and metadata.',
     inputSchema: toJsonSchema(getArticleInputSchema),
-    readOnlyHint: true,
+    outputSchema: toJsonSchema(getArticleOutputSchema),
+    annotations: { readOnlyHint: true, openWorldHint: true },
   },
   {
     name: 'export_markdown',
     title: 'Export article markdown',
     description: 'Export a generated article as markdown for CMS import.',
     inputSchema: toJsonSchema(exportMarkdownInputSchema),
-    readOnlyHint: true,
+    outputSchema: toJsonSchema(exportMarkdownOutputSchema),
+    annotations: { readOnlyHint: true, openWorldHint: true },
   },
   {
     name: 'request_free_sample',
