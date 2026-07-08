@@ -1,2 +1,2 @@
-export * from './json-schema';
-export * from './tools';
+export * from './json-schema.js';
+export * from './tools.js';

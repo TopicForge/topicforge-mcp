@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { toJsonSchema } from './json-schema';
+import { toJsonSchema } from './json-schema.js';
 
 export const TOPIC_CLUSTER_COUNT_DEFAULT = 20;
 export const TOPIC_CLUSTER_COUNT_MIN = 3;
