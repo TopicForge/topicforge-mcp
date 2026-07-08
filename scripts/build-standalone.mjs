@@ -60,7 +60,10 @@ fs.copyFileSync(
   path.join(packDir, 'server.json'),
 );
 for (const file of ['README.md', 'LICENSE']) {
-  fs.copyFileSync(path.join(pkgRoot, file), path.join(packDir, file));
+  const src = path.join(pkgRoot, file);
+  if (fs.existsSync(src)) {
+    fs.copyFileSync(src, path.join(packDir, file));
+  }
 }
 
 execSync('npm pack --pack-destination .', { cwd: packDir, stdio: 'inherit' });

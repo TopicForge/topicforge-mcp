@@ -26,11 +26,15 @@ export function toJsonSchema(schema: z.ZodTypeAny): Record<string, unknown> {
 }
 
 function zodFieldToJsonSchema(field: z.ZodTypeAny): Record<string, unknown> {
-  const description = field.description;
-
   if (field instanceof z.ZodOptional) {
-    return zodFieldToJsonSchema(field.unwrap());
+    const inner = zodFieldToJsonSchema(field.unwrap());
+    if (field.description && !inner.description) {
+      inner.description = field.description;
+    }
+    return inner;
   }
+
+  const description = field.description;
 
   if (field instanceof z.ZodString) {
     const out: Record<string, unknown> = { type: 'string' };

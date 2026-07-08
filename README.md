@@ -4,6 +4,7 @@ Official MCP server for [TopicForge](https://topicforge.net) — programmatic SE
 
 [![npm version](https://img.shields.io/npm/v/@topicforge/mcp)](https://www.npmjs.com/package/@topicforge/mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP-net.topicforge%2Fmcp-blue)](https://registry.modelcontextprotocol.io/)
+[![smithery badge](https://smithery.ai/badge/topicforge/topicforge-mcp)](https://smithery.ai/servers/topicforge/topicforge-mcp)
 
 ## Install
 
@@ -80,6 +81,7 @@ npx -y https://topicforge.net/mcp/topicforge-mcp-0.1.0.tgz
 
 ## Links
 
+- Smithery: https://smithery.ai/servers/topicforge/topicforge-mcp
 - Developer docs: https://topicforge.net/developers
 - MCP server card (tool metadata): https://topicforge.net/.well-known/mcp/server-card.json
 - OpenAPI: https://topicforge.net/openapi.json
