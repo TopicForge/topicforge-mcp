@@ -81,5 +81,6 @@ npx -y https://topicforge.net/mcp/topicforge-mcp-0.1.0.tgz
 ## Links
 
 - Developer docs: https://topicforge.net/developers
+- MCP server card (tool metadata): https://topicforge.net/.well-known/mcp/server-card.json
 - OpenAPI: https://topicforge.net/openapi.json
 - MCP registry name: `net.topicforge/mcp`
