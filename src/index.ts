@@ -8,9 +8,11 @@ import {
   exportMarkdownInputSchema,
   getArticleInputSchema,
   getBatchStatusInputSchema,
+  getGenerationSettingsInputSchema,
   metaDescriptionInputSchema,
   runBatchInputSchema,
   topicClusterInputSchema,
+  updateGenerationSettingsInputSchema,
 } from '../schemas/index.js';
 import type { AxiosInstance } from 'axios';
 
@@ -22,6 +24,9 @@ const TOOL_INPUT_SHAPES: Record<string, ZodRawShapeCompat> = {
   get_batch_status: getBatchStatusInputSchema.shape as unknown as ZodRawShapeCompat,
   get_article: getArticleInputSchema.shape as unknown as ZodRawShapeCompat,
   export_markdown: exportMarkdownInputSchema.shape as unknown as ZodRawShapeCompat,
+  get_generation_settings: getGenerationSettingsInputSchema.shape as unknown as ZodRawShapeCompat,
+  update_generation_settings:
+    updateGenerationSettingsInputSchema.shape as unknown as ZodRawShapeCompat,
 };
 
 function apiBase(): string {
@@ -97,11 +102,29 @@ async function runTool(client: AxiosInstance, name: string, input: unknown) {
     }
     case 'export_markdown': {
       const { articleId } = exportMarkdownInputSchema.parse(input);
-      const { data } = await client.get(`/v1/export/articles/${articleId}`, {
-        transformResponse: [(body) => body],
-        responseType: 'text',
+      const { data } = await client.get(`/v1/export/articles/${articleId}`);
+      const markdown =
+        typeof data === 'object' && data !== null && 'bodyMarkdown' in data
+          ? String((data as { bodyMarkdown?: string }).bodyMarkdown ?? '')
+          : typeof data === 'string'
+            ? data
+            : '';
+      return toolText({
+        articleId,
+        markdown,
+        slug: typeof data === 'object' && data !== null && 'slug' in data ? data.slug : undefined,
+        title: typeof data === 'object' && data !== null && 'title' in data ? data.title : undefined,
       });
-      return toolText({ articleId, markdown: data });
+    }
+    case 'get_generation_settings': {
+      getGenerationSettingsInputSchema.parse(input ?? {});
+      const { data } = await client.get('/v1/mcp/settings');
+      return toolText(data);
+    }
+    case 'update_generation_settings': {
+      const parsed = updateGenerationSettingsInputSchema.parse(input);
+      const { data } = await client.patch('/v1/mcp/settings', parsed);
+      return toolText(data);
     }
     default:
       throw new Error(`Unknown tool: ${name}`);
@@ -113,7 +136,7 @@ async function main() {
 
   const server = new McpServer({
     name: 'topicforge',
-    version: '0.1.0',
+    version: '1.0.0',
   });
 
   for (const def of MCP_TOOL_DEFINITIONS) {

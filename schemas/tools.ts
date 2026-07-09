@@ -90,6 +90,47 @@ export const getArticleInputSchema = z.object({
   articleId: z.string().describe('Article ID'),
 });
 
+export const getGenerationSettingsInputSchema = z.object({});
+
+export const workspaceGenerationSettingsSchema = z.object({
+  voiceProfile: z.string().nullable(),
+  defaultAuthorGuidance: z.string().nullable(),
+  productFacts: z.string().nullable(),
+  bannedPhrases: z.array(z.string()).nullable(),
+  updatedAt: z.string().optional(),
+});
+
+export const effectiveGenerationSettingsSchema = z.object({
+  voiceProfile: z.string(),
+  defaultAuthorGuidance: z.string(),
+  productFacts: z.string(),
+  bannedPhrases: z.array(z.string()),
+});
+
+export const getGenerationSettingsOutputSchema = z.object({
+  overrides: workspaceGenerationSettingsSchema,
+  effective: effectiveGenerationSettingsSchema,
+});
+
+export const updateGenerationSettingsInputSchema = z.object({
+  voiceProfile: z
+    .string()
+    .optional()
+    .describe('Brand voice profile. Pass empty string to clear workspace override.'),
+  defaultAuthorGuidance: z
+    .string()
+    .optional()
+    .describe('Default author guidance for all articles. Empty string clears override.'),
+  productFacts: z
+    .string()
+    .optional()
+    .describe('Product facts woven into articles. Empty string clears override.'),
+  bannedPhrases: z
+    .array(z.string())
+    .optional()
+    .describe('Additional banned phrases for this workspace. Empty array clears override.'),
+});
+
 export const exportMarkdownInputSchema = z.object({
   articleId: z.string().describe('Article ID to export'),
 });
@@ -205,6 +246,24 @@ export const MCP_TOOL_DEFINITIONS: McpToolDefinition[] = [
     inputSchema: toJsonSchema(exportMarkdownInputSchema),
     outputSchema: toJsonSchema(exportMarkdownOutputSchema),
     annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: 'get_generation_settings',
+    title: 'Get generation settings',
+    description:
+      'Read workspace generation settings (voice profile, product facts, banned phrases) including effective values used for batch jobs.',
+    inputSchema: toJsonSchema(getGenerationSettingsInputSchema),
+    outputSchema: toJsonSchema(getGenerationSettingsOutputSchema),
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  {
+    name: 'update_generation_settings',
+    title: 'Update generation settings',
+    description:
+      'Update workspace generation settings used by run_batch. Pass empty string to clear a text override; empty bannedPhrases array clears phrase overrides.',
+    inputSchema: toJsonSchema(updateGenerationSettingsInputSchema),
+    outputSchema: toJsonSchema(getGenerationSettingsOutputSchema),
+    annotations: { openWorldHint: true },
   },
   {
     name: 'request_free_sample',

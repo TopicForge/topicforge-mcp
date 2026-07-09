@@ -1,6 +1,6 @@
 {
   "name": "@topicforge/mcp",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "MCP server for TopicForge — programmatic SEO batch jobs and growth tools",
   "license": "MIT",
   "type": "module",

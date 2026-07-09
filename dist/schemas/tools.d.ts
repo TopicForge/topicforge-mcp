@@ -213,6 +213,123 @@ export declare const getArticleInputSchema: z.ZodObject<{
 }, {
     articleId: string;
 }>;
+export declare const getGenerationSettingsInputSchema: z.ZodObject<{}, "strip", z.ZodTypeAny, {}, {}>;
+export declare const workspaceGenerationSettingsSchema: z.ZodObject<{
+    voiceProfile: z.ZodNullable<z.ZodString>;
+    defaultAuthorGuidance: z.ZodNullable<z.ZodString>;
+    productFacts: z.ZodNullable<z.ZodString>;
+    bannedPhrases: z.ZodNullable<z.ZodArray<z.ZodString, "many">>;
+    updatedAt: z.ZodOptional<z.ZodString>;
+}, "strip", z.ZodTypeAny, {
+    voiceProfile: string | null;
+    defaultAuthorGuidance: string | null;
+    productFacts: string | null;
+    bannedPhrases: string[] | null;
+    updatedAt?: string | undefined;
+}, {
+    voiceProfile: string | null;
+    defaultAuthorGuidance: string | null;
+    productFacts: string | null;
+    bannedPhrases: string[] | null;
+    updatedAt?: string | undefined;
+}>;
+export declare const effectiveGenerationSettingsSchema: z.ZodObject<{
+    voiceProfile: z.ZodString;
+    defaultAuthorGuidance: z.ZodString;
+    productFacts: z.ZodString;
+    bannedPhrases: z.ZodArray<z.ZodString, "many">;
+}, "strip", z.ZodTypeAny, {
+    voiceProfile: string;
+    defaultAuthorGuidance: string;
+    productFacts: string;
+    bannedPhrases: string[];
+}, {
+    voiceProfile: string;
+    defaultAuthorGuidance: string;
+    productFacts: string;
+    bannedPhrases: string[];
+}>;
+export declare const getGenerationSettingsOutputSchema: z.ZodObject<{
+    overrides: z.ZodObject<{
+        voiceProfile: z.ZodNullable<z.ZodString>;
+        defaultAuthorGuidance: z.ZodNullable<z.ZodString>;
+        productFacts: z.ZodNullable<z.ZodString>;
+        bannedPhrases: z.ZodNullable<z.ZodArray<z.ZodString, "many">>;
+        updatedAt: z.ZodOptional<z.ZodString>;
+    }, "strip", z.ZodTypeAny, {
+        voiceProfile: string | null;
+        defaultAuthorGuidance: string | null;
+        productFacts: string | null;
+        bannedPhrases: string[] | null;
+        updatedAt?: string | undefined;
+    }, {
+        voiceProfile: string | null;
+        defaultAuthorGuidance: string | null;
+        productFacts: string | null;
+        bannedPhrases: string[] | null;
+        updatedAt?: string | undefined;
+    }>;
+    effective: z.ZodObject<{
+        voiceProfile: z.ZodString;
+        defaultAuthorGuidance: z.ZodString;
+        productFacts: z.ZodString;
+        bannedPhrases: z.ZodArray<z.ZodString, "many">;
+    }, "strip", z.ZodTypeAny, {
+        voiceProfile: string;
+        defaultAuthorGuidance: string;
+        productFacts: string;
+        bannedPhrases: string[];
+    }, {
+        voiceProfile: string;
+        defaultAuthorGuidance: string;
+        productFacts: string;
+        bannedPhrases: string[];
+    }>;
+}, "strip", z.ZodTypeAny, {
+    overrides: {
+        voiceProfile: string | null;
+        defaultAuthorGuidance: string | null;
+        productFacts: string | null;
+        bannedPhrases: string[] | null;
+        updatedAt?: string | undefined;
+    };
+    effective: {
+        voiceProfile: string;
+        defaultAuthorGuidance: string;
+        productFacts: string;
+        bannedPhrases: string[];
+    };
+}, {
+    overrides: {
+        voiceProfile: string | null;
+        defaultAuthorGuidance: string | null;
+        productFacts: string | null;
+        bannedPhrases: string[] | null;
+        updatedAt?: string | undefined;
+    };
+    effective: {
+        voiceProfile: string;
+        defaultAuthorGuidance: string;
+        productFacts: string;
+        bannedPhrases: string[];
+    };
+}>;
+export declare const updateGenerationSettingsInputSchema: z.ZodObject<{
+    voiceProfile: z.ZodOptional<z.ZodString>;
+    defaultAuthorGuidance: z.ZodOptional<z.ZodString>;
+    productFacts: z.ZodOptional<z.ZodString>;
+    bannedPhrases: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+}, "strip", z.ZodTypeAny, {
+    voiceProfile?: string | undefined;
+    defaultAuthorGuidance?: string | undefined;
+    productFacts?: string | undefined;
+    bannedPhrases?: string[] | undefined;
+}, {
+    voiceProfile?: string | undefined;
+    defaultAuthorGuidance?: string | undefined;
+    productFacts?: string | undefined;
+    bannedPhrases?: string[] | undefined;
+}>;
 export declare const exportMarkdownInputSchema: z.ZodObject<{
     articleId: z.ZodString;
 }, "strip", z.ZodTypeAny, {

@@ -58,6 +58,8 @@ One-click install buttons and more clients: [topicforge.net/developers](https://
 | `get_batch_status` | Poll batch job progress |
 | `get_article` | Fetch article by ID |
 | `export_markdown` | Export article as markdown |
+| `get_generation_settings` | Read workspace voice profile, product facts, and effective settings |
+| `update_generation_settings` | Update workspace generation settings used by `run_batch` |
 
 ## Pricing
 
@@ -76,7 +78,7 @@ npm start
 Release tarball (fallback install):
 
 ```bash
-npx -y https://topicforge.net/mcp/topicforge-mcp-0.1.0.tgz
+npx -y https://topicforge.net/mcp/topicforge-mcp-1.0.0.tgz
 ```
 
 ## Links
